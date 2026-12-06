@@ -47,7 +47,7 @@ spec:
         - name: collector
           # Bumped by the build; never use :latest — a rollout should be a
           # real change and a rollback unambiguous.
-          image: 192.168.50.1:5000/gocanpi:main-0caed2d-20261206110554 # {"$imagepolicy": "flux-system:gocanpi"}
+          image: 192.168.50.1:5000/gocanpi:main-44e0ca4-20261206164217 # {"$imagepolicy": "flux-system:gocanpi"}
           args:
             # Both nodes on this Pi transmit, and colcan drops what the Pi
             # itself sent. Reading both interfaces means each frame is heard
