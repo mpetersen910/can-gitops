@@ -3,3 +3,9 @@ kind: Kustomization
 resources:
   - prometheus.yaml
   - grafana.yaml
+# The name hash makes Grafana roll out when a dashboard changes
+configMapGenerator:
+  - name: grafana-dashboards
+    namespace: monitoring
+    files:
+      - dashboards/can-bench.json

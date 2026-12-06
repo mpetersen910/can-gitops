@@ -18,6 +18,25 @@ data:
         isDefault: true
 ---
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  namespace: monitoring
+data:
+  # Dashboards come from monitoring/dashboards/*.json via the grafana-dashboards
+  # ConfigMap (kustomization.yaml). Edit the JSON in git; UI saves are refused.
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: can-gitops
+        folder: Bench
+        type: file
+        disableDeletion: true
+        allowUiUpdates: false
+        options:
+          path: /etc/grafana/dashboards
+---
+apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: grafana-data
@@ -66,6 +85,10 @@ spec:
           volumeMounts:
             - name: datasources
               mountPath: /etc/grafana/provisioning/datasources
+            - name: dashboard-provider
+              mountPath: /etc/grafana/provisioning/dashboards
+            - name: dashboards
+              mountPath: /etc/grafana/dashboards
             - name: data
               mountPath: /var/lib/grafana
           readinessProbe:
@@ -76,6 +99,10 @@ spec:
       volumes:
         - name: datasources
           configMap: {name: grafana-datasources}
+        - name: dashboard-provider
+          configMap: {name: grafana-dashboard-provider}
+        - name: dashboards
+          configMap: {name: grafana-dashboards}
         - name: data
           persistentVolumeClaim: {claimName: grafana-data}
 ---
