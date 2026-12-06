@@ -7,7 +7,7 @@
 # missing frames on the schedule's IDs.
 #
 # Never give this an ID the standard schedule uses: arbitration can't separate
-# two senders on the same ID. Part 2 moves this to can1.
+# two senders on the same ID. The competing node on can1 is gencan-event.
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -45,7 +45,7 @@ spec:
 
       containers:
         - name: gencan
-          image: 192.168.50.1:5000/gencan:main-f1ddf25-20261206101847 # {"$imagepolicy": "flux-system:gencan"}
+          image: 192.168.50.1:5000/gencan:main-0caed2d-20261206110554 # {"$imagepolicy": "flux-system:gencan"}
           args:
             - -mode=burst
             - -iface=can0
