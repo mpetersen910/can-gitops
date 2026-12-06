@@ -45,7 +45,7 @@ spec:
 
       containers:
         - name: gencan
-          image: 192.168.50.1:5000/gencan:main-1f6ce0e-1755000000 # {"$imagepolicy": "flux-system:gencan"}
+          image: 192.168.50.1:5000/gencan:main-f1ddf25-20261206101847 # {"$imagepolicy": "flux-system:gencan"}
           args:
             - -mode=burst
             - -iface=can0
