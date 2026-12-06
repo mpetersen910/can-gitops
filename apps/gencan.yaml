@@ -45,7 +45,7 @@ spec:
 
       containers:
         - name: gencan
-          image: 192.168.50.1:5000/gencan:main-f1ddf25-20261206101847 # {"$imagepolicy": "flux-system:gencan"}
+          image: 192.168.50.1:5000/gencan:main-0caed2d-20261206110554 # {"$imagepolicy": "flux-system:gencan"}
           args:
             - -mode=standard
             - -iface=can0          # collector reads can1 via the physical loop
